@@ -10,7 +10,11 @@ import {
 } from 'lucide-react';
 import type { DownloadedVoiceRecord } from '../services/vaultStore';
 import type { PlaybackState, ScreenId } from '../types/migworad';
-import { getExamIcon, getExamIconTint } from '../utils/examCode';
+import {
+  getExamIcon,
+  getExamIconTint,
+  getInstructionIcon,
+} from '../utils/examCode';
 
 interface DownloadsScreenProps {
   voices: DownloadedVoiceRecord[];
@@ -188,6 +192,12 @@ export function DownloadsScreen({
 
                         <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
                           {examGroup.items.map((item) => {
+                            const ItemIcon = getInstructionIcon(
+                              item.instructionId,
+                              item.title,
+                              item.examId,
+                              item.examName
+                            );
                             const isPlaying =
                               playback.instructionId === item.instructionId &&
                               playback.languageId === item.languageId &&
@@ -204,16 +214,23 @@ export function DownloadsScreen({
                                     : 'border-white/10 bg-[#0B0F14]/70 hover:border-teal-500/35'
                                 }`}
                               >
-                                <div className="min-w-0">
-                                  <div className="flex items-center gap-2 text-[11px] text-slate-400">
-                                    <span className="font-mono font-semibold text-teal-300 tabular-nums">
-                                      {item.code}
-                                    </span>
-                                    <span aria-hidden="true">·</span>
-                                    <span className="capitalize">{item.voice}</span>
-                                  </div>
-                                  <div className="text-sm font-semibold text-slate-100 truncate mt-0.5">
-                                    {item.title}
+                                <div className="flex items-center gap-2.5 min-w-0">
+                                  <span
+                                    className={`h-8 w-8 rounded-lg border inline-flex items-center justify-center shrink-0 ${iconTint}`}
+                                  >
+                                    <ItemIcon className="h-4 w-4" />
+                                  </span>
+                                  <div className="min-w-0">
+                                    <div className="flex items-center gap-2 text-[11px] text-slate-400">
+                                      <span className="font-mono font-semibold text-teal-300 tabular-nums">
+                                        {item.code}
+                                      </span>
+                                      <span aria-hidden="true">·</span>
+                                      <span className="capitalize">{item.voice}</span>
+                                    </div>
+                                    <div className="text-sm font-semibold text-slate-100 truncate mt-0.5">
+                                      {item.title}
+                                    </div>
                                   </div>
                                 </div>
 

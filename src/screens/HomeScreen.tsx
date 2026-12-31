@@ -35,6 +35,7 @@ import {
   formatShortCode,
   getExamIcon,
   getExamIconTint,
+  getInstructionIcon,
 } from '../utils/examCode';
 
 interface HomeScreenProps {
@@ -125,9 +126,6 @@ export function HomeScreen({
 
   const isPlaying = playback.phase === 'playing' || playback.phase === 'chime';
 
-  const ExamIcon = activeExam
-    ? getExamIcon(activeExam.id, activeExam.name)
-    : ShieldIconFallback;
   const iconTint = activeExam
     ? getExamIconTint(activeExam.id, activeExam.name)
     : 'text-teal-300 bg-teal-500/12 border-teal-400/25';
@@ -398,6 +396,13 @@ export function HomeScreen({
                   ? 'migwo-card-selected'
                   : 'migwo-card';
 
+              const CardIcon = getInstructionIcon(
+                item.id,
+                item.title,
+                activeExam.id,
+                activeExam.name
+              );
+
               return (
                 <div
                   key={item.id}
@@ -411,13 +416,13 @@ export function HomeScreen({
                     }}
                     className="flex-1 w-full min-h-[126px] sm:min-h-[140px] p-4 sm:p-5 flex flex-col justify-between text-left active:scale-[0.99] transition-transform focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500 rounded-2xl"
                   >
-                    {/* Top row: Exam Icon + Short Code + Downloaded Indicator */}
+                    {/* Top row: Instruction Icon + Short Code + Status Icon */}
                     <div className="w-full flex items-center justify-between gap-2">
                       <div className="flex items-center gap-2 min-w-0">
                         <span
-                          className={`h-7 w-7 rounded-lg border inline-flex items-center justify-center shrink-0 ${iconTint}`}
+                          className={`h-8 w-8 rounded-lg border inline-flex items-center justify-center shrink-0 ${iconTint}`}
                         >
-                          <ExamIcon className="h-3.5 w-3.5" />
+                          <CardIcon className="h-4 w-4" />
                         </span>
                         <span className="font-mono text-xs font-semibold tabular-nums text-slate-300 tracking-wide">
                           {code}
@@ -448,12 +453,14 @@ export function HomeScreen({
                     </div>
                   </button>
 
-                  {/* Contextual Per-Card Download Row when card is tapped */}
+                  {/* Contextual icon-only Download action when card is tapped */}
                   {(isSelected || isCardDownloading) && !isCardDownloaded && (
-                    <div className="px-4 pb-3.5 pt-1 flex items-center justify-end">
+                    <div className="px-4 pb-3.5 pt-0.5 flex items-center justify-end">
                       <button
                         type="button"
                         disabled={isCardDownloading}
+                        aria-label={`Download ${item.title}`}
+                        title="Download"
                         onClick={() =>
                           onDownloadCardVoice({
                             language: activeLanguage,
@@ -463,18 +470,12 @@ export function HomeScreen({
                             instruction: item,
                           })
                         }
-                        className="min-h-[34px] px-3 rounded-lg border border-teal-400/40 bg-teal-500/15 text-xs font-semibold text-teal-200 inline-flex items-center gap-1.5 hover:bg-teal-500/25 disabled:opacity-75 transition-colors"
+                        className="min-h-[38px] min-w-[38px] rounded-lg border border-teal-400/45 bg-teal-500/15 text-teal-200 inline-flex items-center justify-center hover:bg-teal-500/25 disabled:opacity-80 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-400"
                       >
                         {isCardDownloading ? (
-                          <>
-                            <Loader2 className="h-3.5 w-3.5 animate-spin" />
-                            <span>Saving...</span>
-                          </>
+                          <Loader2 className="h-4 w-4 animate-spin" />
                         ) : (
-                          <>
-                            <Download className="h-3.5 w-3.5" />
-                            <span>Download {voice}</span>
-                          </>
+                          <Download className="h-4 w-4" />
                         )}
                       </button>
                     </div>
@@ -482,9 +483,12 @@ export function HomeScreen({
 
                   {isSelected && isCardDownloaded && (
                     <div className="px-4 pb-3 pt-0.5 flex items-center justify-end">
-                      <span className="text-xs font-medium text-emerald-300 inline-flex items-center gap-1">
+                      <span
+                        title="Downloaded"
+                        className="text-xs font-medium text-emerald-300 inline-flex items-center gap-1"
+                      >
                         <Check className="h-3.5 w-3.5" />
-                        Saved on device
+                        Saved
                       </span>
                     </div>
                   )}
@@ -529,8 +533,4 @@ export function HomeScreen({
       </div>
     </div>
   );
-}
-
-function ShieldIconFallback(props: { className?: string }) {
-  return <CheckCircle2 className={props.className} />;
 }
