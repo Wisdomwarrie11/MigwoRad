@@ -1,0 +1,156 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+:root {
+  color-scheme: dark;
+}
+
+html,
+body,
+#root {
+  min-height: 100%;
+  background-color: #0B0F14;
+  color: #F1F5F9;
+  font-family: "Plus Jakarta Sans", ui-sans-serif, system-ui, -apple-system, sans-serif;
+}
+
+body {
+  overscroll-behavior-y: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+@keyframes migwoLogoEnter {
+  0% {
+    opacity: 0;
+    transform: scale(0.76) translateY(12px);
+  }
+  65% {
+    opacity: 1;
+    transform: scale(1.04) translateY(-2px);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+@keyframes migwoHalo {
+  0%,
+  100% {
+    opacity: 0.25;
+    transform: scale(0.95);
+  }
+  50% {
+    opacity: 0.55;
+    transform: scale(1.08);
+  }
+}
+
+@keyframes migwoWordmarkEnter {
+  0% {
+    opacity: 0;
+    transform: translateY(16px);
+    letter-spacing: 0.22em;
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+    letter-spacing: -0.02em;
+  }
+}
+
+.animate-logo-enter {
+  animation: migwoLogoEnter 780ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-logo-halo {
+  animation: migwoHalo 2400ms ease-in-out infinite;
+}
+
+.animate-wordmark-enter {
+  animation: migwoWordmarkEnter 820ms cubic-bezier(0.16, 1, 0.3, 1) 260ms both;
+}
+
+/* Beautified subtle luminous clinical card frame */
+.migwo-card {
+  position: relative;
+  background: linear-gradient(160deg, #161F2B 0%, #10161F 100%);
+  border: 1px solid rgba(148, 163, 184, 0.16);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.06),
+    0 6px 18px rgba(0, 0, 0, 0.26);
+  transition:
+    transform 180ms cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 180ms ease,
+    box-shadow 180ms ease;
+}
+
+.migwo-card:hover {
+  border-color: rgba(45, 212, 191, 0.42);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.1),
+    0 10px 26px rgba(0, 0, 0, 0.36),
+    0 0 0 1px rgba(20, 184, 166, 0.12);
+}
+
+.migwo-card-selected {
+  background: linear-gradient(160deg, #142B30 0%, #0F1C22 100%);
+  border: 1px solid rgba(45, 212, 191, 0.65);
+  box-shadow:
+    inset 0 1px 0 rgba(94, 234, 212, 0.18),
+    0 10px 28px rgba(13, 148, 136, 0.2),
+    0 0 0 1px rgba(45, 212, 191, 0.22);
+}
+
+.migwo-card-playing {
+  background: linear-gradient(160deg, #13353A 0%, #0F2026 100%);
+  border: 1px solid rgba(94, 234, 212, 0.85);
+  box-shadow:
+    inset 0 1px 0 rgba(153, 246, 228, 0.24),
+    0 0 24px rgba(20, 184, 166, 0.28);
+}
+
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #232E3D;
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #334155;
+}
+
+.pb-safe {
+  padding-bottom: max(0.75rem, env(safe-area-inset-bottom));
+}
+
+.pt-safe {
+  padding-top: max(0.5rem, env(safe-area-inset-top));
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

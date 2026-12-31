@@ -1,0 +1,6 @@
+{
+  "name": "MigwoRad",
+  "description": "Offline-first multilingual clinical radiography communication aid supporting prerecorded cues, Nigerian Sign Language videos, and high-contrast visual prompts.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
